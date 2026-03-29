@@ -1,0 +1,17 @@
+fastapi==0.88.0
+uvicorn[standard]==0.20.0
+pydantic==1.10.12
+python-jose[cryptography]==3.3.0
+PyJWT==2.12.1
+bcrypt==4.1.1
+cryptography==41.0.7
+pyotp==2.9.0
+websockets==11.0.3
+python-dotenv==1.0.0
+slowapi==0.1.9
+sqlalchemy==2.0.23
+aiosqlite==0.19.0
+httpx==0.25.2
+python-multipart==0.0.6
+email-validator==2.1.1
+qrcode[pil]==7.4.2

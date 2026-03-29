@@ -1,0 +1,51 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: securenote-backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      JWT_SECRET_KEY: securenote-jwt-secret-key-2024-change-in-production
+      BACKEND_ENCRYPTION_KEY: securenote-backend-key-2024
+      DB_PATH: /data/securenote.db
+      SMTP_EMAIL: "authoritynetsphere@gmail.com"
+      SMTP_PASSWORD: "merkzcxqseqonkux"
+    volumes:
+      - ./backend/data:/data
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    networks:
+      - securenote-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    container_name: securenote-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      VITE_API_BASE_URL: http://localhost:8000
+    command: npm run dev -- --host 0.0.0.0 --port 3000
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - securenote-network
+
+networks:
+  securenote-network:
+    driver: bridge
+
